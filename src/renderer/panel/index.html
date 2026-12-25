@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooz Desktop — Control Panel</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-dot" aria-hidden="true"></div>
+          <div>
+            <h1>Mooz Desktop</h1>
+            <span>Control Panel</span>
+          </div>
+        </div>
+
+        <nav class="nav" role="tablist">
+          <button class="tab-btn active" data-tab="general" role="tab">&#9881; General</button>
+          <button class="tab-btn" data-tab="ai" role="tab">&#10024; AI Brain</button>
+          <button class="tab-btn" data-tab="voice" role="tab">&#127908; Voice</button>
+          <button class="tab-btn" data-tab="chat" role="tab">&#128172; Chat</button>
+          <button class="tab-btn" data-tab="memory" role="tab">&#129504; Memory</button>
+          <button class="tab-btn" data-tab="about" role="tab">&#8505; About</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          Closing this window keeps Mooz running in the system tray.<br />
+          Shortcut: <b>Ctrl+Alt+E</b>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- GENERAL TAB -->
+        <section id="tab-general" class="tab-panel active">
+          <div class="panel-header">
+            <h2>General Settings</h2>
+            <p>Customize Mooz's appearance, desktop behavior, and Windows integration.</p>
+          </div>
+
+          <div class="card">
+            <h3>Desktop Overlay</h3>
+            <div class="row">
+              <label for="opt-scale">
+                <span>Robot Size (<span id="scale-val">100%</span>)</span>
+                <small>Scale the 3D robot window on your desktop.</small>
+              </label>
+              <input id="opt-scale" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+            </div>
+            <div class="row">
+              <label for="opt-ontop">
+                Always on Top
+                <small>Keep Mooz floating above normal application windows.</small>
+              </label>
+              <input id="opt-ontop" type="checkbox" />
+            </div>
+            <div class="row">
+              <label for="opt-startup">
+                Start with Windows
+                <small>Launch Mooz automatically in the background when you sign in.</small>
+              </label>
+              <input id="opt-startup" type="checkbox" />
+            </div>
+            <div class="row">
+              <label for="opt-fps">
+                Frame Rate Cap
+                <small>30 FPS saves CPU/GPU; 60 FPS is smoother.</small>
+              </label>
+              <select id="opt-fps">
+                <option value="30">30 FPS (Eco)</option>
+                <option value="60">60 FPS (Smooth)</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="opt-walk">
+                Autonomous Walking
+                <small>Let Mooz occasionally stroll across your screen edges.</small>
+              </label>
+              <input id="opt-walk" type="checkbox" />
+            </div>
+            <div class="row">
+              <label for="opt-season">
+                Desktop Season
+                <small>Full-desktop seasonal effects (snow, petals, sunbeams, leaves). Winter makes Mooz cold &amp; sick!</small>
+              </label>
+              <select id="opt-season">
+                <option value="auto">🌍 Auto (Real-World Season)</option>
+                <option value="winter">❄️ Winter (Snow)</option>
+                <option value="spring">🌸 Spring (Blossoms)</option>
+                <option value="summer">☀️ Summer (Sunbeams)</option>
+                <option value="autumn">🍂 Autumn (Leaves)</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="opt-browser">
+                Default Browser
+                <small>Choose which browser Mooz opens for links and searches.</small>
+              </label>
+              <select id="opt-browser">
+                <option value="edge">Microsoft Edge</option>
+                <option value="default">System Default</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="opt-sleep">
+                Idle Sleep Timeout (minutes)
+                <small>0 disables automatic sleep.</small>
+              </label>
+              <input id="opt-sleep" type="number" min="0" max="60" style="width: 90px" />
+            </div>
+            <div class="btn-row">
+              <button id="btn-save-general" class="btn">Save General Settings</button>
+              <button id="btn-reset-pos" class="btn secondary">Reset Robot Position</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Windows Assistant</h3>
+            <div class="btn-row">
+              <button class="btn accent" data-app="edge">Open Microsoft Edge</button>
+              <button class="btn accent" data-app="notepad">Open Notepad</button>
+              <button class="btn accent" data-app="calc">Open Calculator</button>
+              <button class="btn accent" data-app="explorer">Open Explorer</button>
+              <button class="btn accent" data-app="mspaint">Open Paint</button>
+              <button class="btn accent" data-app="settings">Windows Settings</button>
+            </div>
+            <div class="row" style="margin-top: 4px">
+              <input id="rem-msg" type="text" placeholder="Reminder text..." style="flex: 1" />
+              <input id="rem-sec" type="number" min="5" max="86400" value="60" style="width: 82px" title="Seconds" />
+              <button id="btn-set-rem" class="btn secondary">Remind (sec)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI TAB -->
+        <section id="tab-ai" class="tab-panel">
+          <div class="panel-header">
+            <h2>AI Brain Configuration</h2>
+            <p>Connect an external AI provider, a free local Ollama server, or use built-in offline commands.</p>
+          </div>
+
+          <div class="notice" style="border-color: rgba(83, 243, 255, 0.55); background: rgba(16, 42, 68, 0.55);">
+            <b>⚡ Quick 3-Step Free Setup (Recommended — Google Gemini):</b><br />
+            1. Click <b>Get Free API Key</b> below to open Google AI Studio in your browser.<br />
+            2. Sign in, click <b>Create API key</b>, and copy it.<br />
+            3. Click <b>Paste &amp; Save Free Gemini Key</b> below — chat, voice &amp; vision turn on automatically!<br />
+            <div class="btn-row" style="margin-top: 10px;">
+              <button id="btn-get-gemini-key" class="btn accent" type="button">🔑 Get Free API Key (Google AI Studio)</button>
+              <button id="btn-quick-gemini" class="btn" type="button">⚡ Paste &amp; Save Free Gemini Key</button>
+            </div>
+            <small style="display:block; margin-top:6px; color: var(--muted);">
+              No key? Mooz &amp; Blue still work offline with all 20 dances, games, seasons, snowball fights &amp; desktop commands!
+            </small>
+          </div>
+
+          <div class="card">
+            <div class="field">
+              <label for="ai-provider">Provider</label>
+              <select id="ai-provider">
+                <option value="offline">Offline (Built-in Commands)</option>
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="ollama">Ollama (Local Free)</option>
+                <option value="custom">Custom OpenAI-Compatible</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ai-baseurl">Base URL</label>
+              <input id="ai-baseurl" type="text" placeholder="https://api.openai.com/v1" />
+            </div>
+
+            <div class="field">
+              <label for="ai-model">Model</label>
+              <input id="ai-model" type="text" placeholder="gpt-4o-mini" />
+            </div>
+
+            <div class="field">
+              <label for="ai-key">
+                API Key <span id="key-status" style="color: var(--accent)"></span>
+              </label>
+              <div style="display: flex; gap: 8px">
+                <input id="ai-key" type="password" placeholder="Enter API key (leave blank to keep current)" style="flex: 1" />
+                <button id="btn-clear-key" class="btn danger" type="button">Clear Key</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ai-prompt">Personality / System Prompt</label>
+              <textarea id="ai-prompt"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button id="btn-save-ai" class="btn">Save AI Settings</button>
+              <button id="btn-test-ai" class="btn accent">Test Connection</button>
+            </div>
+
+            <div id="ai-test-status" class="status-line"></div>
+          </div>
+        </section>
+
+        <!-- VOICE TAB -->
+        <section id="tab-voice" class="tab-panel">
+          <div class="panel-header">
+            <h2>Voice Engine</h2>
+            <p>Configure Windows SAPI Text-to-Speech and microphone input settings.</p>
+          </div>
+
+          <div class="card">
+            <h3>Text-to-Speech (Windows SAPI)</h3>
+            <div class="row">
+              <label for="v-enabled">
+                Enable Spoken Replies
+                <small>Mooz speaks replies aloud when chatting.</small>
+              </label>
+              <input id="v-enabled" type="checkbox" />
+            </div>
+            <div class="field">
+              <label for="v-name">Voice</label>
+              <select id="v-name"></select>
+            </div>
+            <div class="row">
+              <label for="v-rate"><span>Speech Rate (<span id="v-rate-val">1.05</span>)</span></label>
+              <input id="v-rate" type="range" min="0.6" max="1.8" step="0.05" />
+            </div>
+            <div class="row">
+              <label for="v-pitch"><span>Pitch (<span id="v-pitch-val">1.15</span>)</span></label>
+              <input id="v-pitch" type="range" min="0.6" max="1.8" step="0.05" />
+            </div>
+            <div class="row">
+              <label for="v-vol"><span>Volume (<span id="v-vol-val">90%</span>)</span></label>
+              <input id="v-vol" type="range" min="0" max="1" step="0.05" />
+            </div>
+            <div class="btn-row">
+              <button id="btn-save-voice" class="btn">Save Voice Settings</button>
+              <button id="btn-test-speak" class="btn accent">Test Speak</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Voice Input (Speech-to-Text)</h3>
+            <div class="field">
+              <label for="stt-provider">Speech-to-Text provider</label>
+              <select id="stt-provider">
+                <option value="none">Off (use AI provider key if OpenAI/Groq)</option>
+                <option value="groq">Groq Whisper (free tier)</option>
+                <option value="gemini">Google Gemini (free key from AI Studio)</option>
+                <option value="openai">OpenAI Whisper (paid)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stt-lang">Language</label>
+              <select id="stt-lang">
+                <option value="en">English</option>
+                <option value="auto">Auto</option>
+                <option value="fa">Persian (فارسی)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stt-key">STT API Key <span id="stt-key-status" style="color: var(--accent)"></span></label>
+              <input id="stt-key" type="password" placeholder="gsk_... or sk-... (leave blank to keep)" />
+            </div>
+            <div class="row">
+              <label for="v-handsfree">
+                Hands-free listening ("Hey Mooz / موز")
+                <small>Mic stays on; Mooz reacts when you speak and answers after you say his name. Needs STT key.</small>
+              </label>
+              <input id="v-handsfree" type="checkbox" />
+            </div>
+            <div class="btn-row">
+              <button id="btn-save-stt" class="btn">Save Voice Input</button>
+              <button id="btn-clear-stt" class="btn danger">Clear Key</button>
+            </div>
+          </div>
+
+          <div class="notice">
+            <b>Voice Input (Microphone STT):</b> Electron does not include Google's built-in Web Speech recognition
+            service. Clicking the microphone icon in Mooz's chat bar records audio locally and transcribes it using
+            <b>OpenAI Whisper</b> (or Groq Whisper) when an OpenAI or Groq API key is configured in the AI Brain tab.
+          </div>
+        </section>
+
+        <!-- CHAT TAB -->
+        <section id="tab-chat" class="tab-panel">
+          <div class="panel-header">
+            <h2>Chat with Mooz</h2>
+            <p>Have a conversation, test offline commands, or ask Mooz to dance, jump, walk, or open apps.</p>
+          </div>
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-text" type="text" placeholder="Type a message to Mooz..." autocomplete="off" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </section>
+
+        <!-- MEMORY TAB -->
+        <section id="tab-memory" class="tab-panel">
+          <div class="panel-header">
+            <h2>Memory Manager</h2>
+            <p>Mooz stores up to 50 recent messages and facts locally on your PC.</p>
+          </div>
+
+          <div class="card">
+            <h3>Stored Summary</h3>
+            <div class="row">
+              <span>Messages stored: <b id="mem-count">0</b> / <span id="mem-max">50</span></span>
+              <button id="btn-clear-mem" class="btn danger">Clear All Memory</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Remembered Facts</h3>
+            <div id="fact-list" class="fact-list"></div>
+          </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="tab-about" class="tab-panel">
+          <div class="panel-header">
+            <h2>About & System Health</h2>
+            <p>Live resource usage, display status, and app maintenance.</p>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="val" id="m-ram">-- MB</div>
+              <div class="lbl">Total RAM Usage</div>
+            </div>
+            <div class="metric-box">
+              <div class="val" id="m-cpu">-- %</div>
+              <div class="lbl">Total CPU Usage</div>
+            </div>
+            <div class="metric-box">
+              <div class="val" id="m-disp">--</div>
+              <div class="lbl">Active Monitors</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>System Status</h3>
+            <div id="sys-status" style="color: var(--muted); line-height: 1.7">Loading...</div>
+            <div class="btn-row">
+              <button id="btn-refresh-metrics" class="btn accent">Refresh Metrics</button>
+              <button id="btn-reset-all" class="btn danger">Reset All Settings to Default</button>
+            </div>
+          </div>
+
+          <div class="notice">
+            <b>Mooz Desktop v1.0.0</b> — Built with Electron & Three.js.<br />
+            Keyboard shortcuts when Mooz is focused: <b>Arrows</b> (walk), <b>D</b> (dance), <b>J</b> (jump),
+            <b>S</b> (sleep), <b>Space/Enter</b> (chat), <b>P</b> (panel), <b>Esc</b> (close chat).<br />
+            API keys are encrypted locally using Windows DPAPI via Electron <code>safeStorage</code>.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="panel.js"></script>
+  </body>
+</html>
