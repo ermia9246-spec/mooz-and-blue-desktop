@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooz — Official 3D AI Desktop Companion for Windows</title>
+    <meta name="description" content="Official Google-hosted showcase for Mooz Desktop: a free, open-source 3D AI robot buddy for Windows 10/11 with cursor-tracking eyes, 18 emotions, 20 dances, 4 real-world seasons, snowball fights, mini-games, and 1-click free Gemini AI." />
+    <meta property="og:title" content="Mooz — The Interactive 3D AI Robot for Windows" />
+    <meta property="og:description" content="Try Mooz's live mouse-tracking eyes, wardrobe outfits, headphone colors, and 4 seasons right in your browser. Free Windows download." />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Mooz Desktop",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #05070e;
+        --glass: rgba(17, 23, 40, 0.72);
+        --line: rgba(255, 255, 255, 0.1);
+        --yellow: #ffc400;
+        --amber: #ff9800;
+        --cyan: #29d0ff;
+        --text: #f5f8ff;
+        --muted: #9eb0ce;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 196, 0, 0.19), transparent 60%),
+          radial-gradient(ellipse 60% 45% at 90% 30%, rgba(41, 208, 255, 0.16), transparent 60%),
+          radial-gradient(ellipse 50% 45% at 10% 80%, rgba(255, 118, 168, 0.1), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+      #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+      .wrap { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+      /* Navbar */
+      nav {
+        position: sticky; top: 0; z-index: 40;
+        backdrop-filter: blur(18px);
+        background: rgba(5, 7, 14, 0.7);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+      .logo { font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+      .logo-dot { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #ffe066, #29d0ff); box-shadow: 0 0 14px rgba(41,208,255,0.7); }
+      .nav-r { display: flex; gap: 20px; align-items: center; }
+      .nav-r a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+      .nav-r a:hover { color: #fff; }
+      .pill-btn {
+        padding: 10px 20px; border-radius: 999px;
+        background: linear-gradient(135deg, #ffe066, #ff9f00);
+        color: #161105 !important; font-weight: 800 !important;
+        box-shadow: 0 8px 24px rgba(255, 196, 0, 0.34);
+      }
+
+      /* Split Hero with LIVE Interactive Mooz Robot */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+        padding: 72px 0 56px;
+      }
+      .kicker {
+        display: inline-flex; gap: 8px; align-items: center;
+        padding: 6px 14px; border-radius: 999px;
+        background: rgba(41, 208, 255, 0.12);
+        border: 1px solid rgba(41, 208, 255, 0.42);
+        color: #9aeaff; font-size: 0.86rem; font-weight: 700;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-weight: 900; line-height: 1.06; letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+      .grad {
+        background: linear-gradient(110deg, #fff08a 0%, #ffc400 38%, #29d0ff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .lead { color: var(--muted); font-size: 1.14rem; max-width: 560px; margin-bottom: 28px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 15px 28px; border-radius: 999px; font-weight: 800; font-size: 1.02rem;
+        text-decoration: none; border: none; cursor: pointer;
+        transition: transform 0.16s, box-shadow 0.16s;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-gold { background: linear-gradient(135deg, #ffe066, #ff9800); color: #161105; box-shadow: 0 14px 36px rgba(255,196,0,0.34); }
+      .btn-dark { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--line); }
+      .meta { color: #8496b6; font-size: 0.86rem; }
+
+      /* Live Interactive 3D-styled Mooz Stage */
+      .stage {
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 28px 22px 22px;
+        text-align: center;
+        backdrop-filter: blur(18px);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+      }
+      .mooz-box {
+        height: 280px;
+        display: flex; align-items: center; justify-content: center;
+        perspective: 900px;
+      }
+      #live-mooz {
+        width: 240px; height: 240px;
+        transition: transform 0.12s ease-out;
+        filter: drop-shadow(0 24px 32px rgba(0,0,0,0.52));
+      }
+      .ctrl-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #88a0c6; margin: 10px 0 6px; font-weight: 700; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+      .chip {
+        padding: 6px 12px; border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.06);
+        color: #edf3ff; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+        transition: all 0.14s;
+      }
+      .chip.on, .chip:hover { background: rgba(41, 208, 255, 0.22); border-color: rgba(41, 208, 255, 0.65); }
+      .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); cursor: pointer; transition: transform 0.14s; }
+      .dot:hover { transform: scale(1.18); }
+
+      /* Sections */
+      section { padding: 64px 0; }
+      .h2 { text-align: center; font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 900; margin-bottom: 10px; }
+      .sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 38px; }
+
+      .stats {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 16px; margin-bottom: 20px;
+      }
+      .stat {
+        background: var(--glass); border: 1px solid var(--line);
+        border-radius: 20px; padding: 22px; text-align: center;
+      }
+      .stat b { display: block; font-size: 2.2rem; color: var(--yellow); font-weight: 900; }
+      .stat span { color: var(--muted); font-size: 0.9rem; }
+
+      .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; }
+      .card {
+        background: var(--glass); border: 1px solid var(--line);
+        border-radius: 22px; padding: 26px;
+        transition: transform 0.18s, border-color 0.18s;
+      }
+      .card:hover { transform: translateY(-4px); border-color: rgba(41,208,255,0.5); }
+      .card .ic { font-size: 2rem; margin-bottom: 10px; }
+      .card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+      .card p { color: var(--muted); font-size: 0.95rem; }
+
+      /* FAQ */
+      .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+      details {
+        background: var(--glass); border: 1px solid var(--line);
+        border-radius: 16px; padding: 16px 20px;
+      }
+      summary { cursor: pointer; font-weight: 700; font-size: 1.02rem; }
+      details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
+
+      .banner {
+        text-align: center;
+        background: linear-gradient(135deg, rgba(255,196,0,0.16), rgba(41,208,255,0.16));
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 28px; padding: 54px 24px; margin: 24px 0 64px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 28px 0 40px;
+        text-align: center; color: var(--muted); font-size: 0.9rem;
+      }
+      footer a { color: #8ce6ff; text-decoration: none; }
+
+      @media (max-width: 860px) {
+        .hero { grid-template-columns: 1fr; text-align: center; padding-top: 42px; }
+        .lead { margin-left: auto; margin-right: auto; }
+        .ctas { justify-content: center; }
+        .nav-r a:not(.pill-btn) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <nav>
+      <div class="wrap nav-in">
+        <a class="logo" href="#"><span class="logo-dot"></span> Mooz Desktop</a>
+        <div class="nav-r">
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/ermia9246-spec/mooz-and-blue-desktop" target="_blank" rel="noopener">GitHub</a>
+          <a class="pill-btn" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">Download Free</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="kicker">⚡ Built for Google Firebase Hosting • Free &amp; Open-Source</div>
+          <h1>A Living <span class="grad">3D AI Robot</span> on Your Windows Desktop</h1>
+          <p class="lead">
+            Move your mouse and watch Mooz follow you! Enjoy 18 animated emotions, 20 dances, 4 real-world desktop seasons,
+            interactive snowball fights with a yellow snow squeegee, 5 face-screen mini-games, and 1-click free Google Gemini AI.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-gold" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+              ⬇ Download v1.0.0 (Windows)
+            </a>
+            <a class="btn btn-dark" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop" target="_blank" rel="noopener">
+              ⭐ Star on GitHub
+            </a>
+          </div>
+          <div class="meta">Windows 10 / 11 (64-bit) • Offline-ready • Zero ads • MIT License • Local DPAPI encryption</div>
+        </div>
+
+        <div class="stage">
+          <div class="mooz-box">
+            <svg id="live-mooz" viewBox="0 0 240 240" aria-label="Interactive Mooz 3D-style preview">
+              <!-- Headphones arch -->
+              <path id="hp-band" d="M40 112 Q40 28 120 28 Q200 28 200 112" stroke="#ffc400" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path id="hp-acc-l" d="M52 72 Q65 44 88 34" stroke="#35e0ff" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path id="hp-acc-r" d="M152 34 Q175 44 188 72" stroke="#35e0ff" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <!-- Earcups -->
+              <rect id="hp-cup-l" x="22" y="84" width="28" height="68" rx="14" fill="#ffc400" stroke="#7a5418" stroke-width="3"/>
+              <rect id="hp-cup-r" x="190" y="84" width="28" height="68" rx="14" fill="#ffc400" stroke="#7a5418" stroke-width="3"/>
+              <rect id="hp-glow-l" x="29" y="96" width="8" height="44" rx="4" fill="#35e0ff"/>
+              <rect id="hp-glow-r" x="203" y="96" width="8" height="44" rx="4" fill="#35e0ff"/>
+              <!-- Head shell -->
+              <rect x="44" y="54" width="152" height="124" rx="38" fill="#ffb300"/>
+              <rect x="58" y="68" width="124" height="96" rx="28" fill="#0d1322" stroke="#7a5420" stroke-width="8"/>
+              <!-- Tiny camera lens -->
+              <circle cx="120" cy="80" r="5" fill="#233046"/><circle cx="120" cy="80" r="2.2" fill="#4fc3f7"/>
+              <!-- Dynamic Eyes group (follows mouse!) -->
+              <g id="eyes-group" style="filter: drop-shadow(0 0 8px rgba(41,182,255,0.9));"></g>
+              <!-- Optional Accessories -->
+              <g id="acc-shades" style="display:none">
+                <rect x="70" y="102" width="44" height="24" rx="7" fill="#050914" stroke="#39445c" stroke-width="3"/>
+                <rect x="126" y="102" width="44" height="24" rx="7" fill="#050914" stroke="#39445c" stroke-width="3"/>
+                <rect x="112" y="108" width="16" height="5" fill="#39445c"/>
+              </g>
+              <g id="acc-crown" style="display:none">
+                <path d="M72 56 Q120 42 168 56" stroke="#4caf50" stroke-width="6" fill="none"/>
+                <circle cx="84" cy="52" r="9" fill="#ff80ab"/><circle cx="84" cy="52" r="4" fill="#ffe082"/>
+                <circle cx="120" cy="46" r="10" fill="#ffffff"/><circle cx="120" cy="46" r="4" fill="#ffd54f"/>
+                <circle cx="156" cy="52" r="9" fill="#f48fb1"/><circle cx="156" cy="52" r="4" fill="#ffe082"/>
+              </g>
+              <g id="acc-beanie" style="display:none">
+                <path d="M58 64 Q120 12 182 64 Z" fill="#1e88e5"/>
+                <rect x="56" y="54" width="128" height="16" rx="8" fill="#eef6ff"/>
+                <circle cx="120" cy="24" r="11" fill="#ffffff"/>
+              </g>
+              <g id="acc-party" style="display:none">
+                <polygon points="120,8 92,62 148,62" fill="#ff4081"/>
+                <rect x="90" y="56" width="60" height="8" rx="4" fill="#ffeb3b"/>
+                <circle cx="120" cy="8" r="7" fill="#29e6ff"/>
+              </g>
+              <!-- Legs & Boots -->
+              <rect x="76" y="178" width="28" height="32" rx="9" fill="#ffb300"/>
+              <rect x="136" y="178" width="28" height="32" rx="9" fill="#ffb300"/>
+              <rect x="66" y="200" width="44" height="22" rx="8" fill="#4a3a1a" stroke="#7a5420" stroke-width="3"/>
+              <rect x="130" y="200" width="44" height="22" rx="8" fill="#4a3a1a" stroke="#7a5420" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div class="ctrl-label">Mood</div>
+          <div class="chips" id="mood-chips"></div>
+
+          <div class="ctrl-label">Wardrobe</div>
+          <div class="chips">
+            <button class="chip on" data-acc="none">None</button>
+            <button class="chip" data-acc="shades">🕶️ Shades</button>
+            <button class="chip" data-acc="crown">🌸 Crown</button>
+            <button class="chip" data-acc="beanie">🧶 Beanie</button>
+            <button class="chip" data-acc="party">🎉 Party</button>
+          </div>
+
+          <div class="ctrl-label">Headphone Color &amp; Weather</div>
+          <div class="chips" style="align-items:center">
+            <button class="dot" style="background:#ffc400" data-hp="#ffc400,#35e0ff" title="Yellow"></button>
+            <button class="dot" style="background:#5646a8" data-hp="#5646a8,#35e0ff" title="Purple"></button>
+            <button class="dot" style="background:#00b8d4" data-hp="#00b8d4,#ffe082" title="Cyan"></button>
+            <button class="dot" style="background:#e53935" data-hp="#e53935,#ffeb3b" title="Red"></button>
+            <button class="dot" style="background:#43a047" data-hp="#43a047,#b9f6ca" title="Green"></button>
+            <button class="dot" style="background:#ec407a" data-hp="#ec407a,#80deea" title="Pink"></button>
+            <button class="chip on" data-wx="winter">❄️</button>
+            <button class="chip" data-wx="spring">🌸</button>
+            <button class="chip" data-wx="summer">☀️</button>
+            <button class="chip" data-wx="autumn">🍂</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="stat"><b>18</b><span>Animated Emotions</span></div>
+        <div class="stat"><b>20</b><span>3D Dance Styles</span></div>
+        <div class="stat"><b>4</b><span>Real-World Seasons</span></div>
+        <div class="stat"><b>5</b><span>Face-Screen Games</span></div>
+      </div>
+
+      <section id="features">
+        <h2 class="h2">Why People Love Mooz</h2>
+        <p class="sub">Lightweight, open-source, playful, and genuinely useful — designed for Windows 10 &amp; 11.</p>
+        <div class="bento">
+          <div class="card"><div class="ic">❄️</div><h3>Interactive Snowball Fights</h3><p>Grab snowballs off the winter snowbank above your taskbar and toss them at Mooz. When he throws back at your screen, wipe it clean with a yellow snow squeegee!</p></div>
+          <div class="card"><div class="ic">🎮</div><h3>5 Built-In Mini-Games</h3><p>Play Tic-Tac-Toe, Snake, Pong, Simon Says memory lights, and visual Rock-Paper-Scissors right on Mooz's glowing OLED screen.</p></div>
+          <div class="card"><div class="ic">⚡</div><h3>1-Click Free Gemini AI</h3><p>Click "Get Free API Key", copy from Google AI Studio, and click "Paste &amp; Save" — voice, chat &amp; webcam vision activate instantly.</p></div>
+          <div class="card"><div class="ic">🌍</div><h3>Real-World Calendar Seasons</h3><p>Automatically switches between Winter snow, Spring cherry blossoms, Summer sunbeams, and Autumn maple leaves based on the real date.</p></div>
+          <div class="card"><div class="ic">⏱️</div><h3>Pomodoro &amp; Beat Sync</h3><p>Stay focused with a 25/5 Pomodoro timer on Mooz's face, and watch him bob his headphones to your music.</p></div>
+          <div class="card"><div class="ic">🔒</div><h3>Privacy First</h3><p>All API keys are encrypted locally using Windows DPAPI. Works 100% offline with zero tracking or ads.</p></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="h2">Quick FAQ</h2>
+        <p class="sub">Everything you need to know before installing Mooz Desktop.</p>
+        <div class="faq">
+          <details open><summary>Is Mooz Desktop completely free?</summary><p>Yes! Mooz is 100% free and open-source under the MIT License. All animations, dances, games, seasons, and desktop commands work forever without any API key.</p></details>
+          <details><summary>Does Mooz slow down my PC?</summary><p>No — rendering is capped at an eco-friendly 30 FPS (60 FPS optional) and pauses cleanly whenever hidden or paused from the system tray.</p></details>
+          <details><summary>How do I enable AI voice chat &amp; webcam vision?</summary><p>Open Settings → AI Brain, click "Get Free API Key (Google AI Studio)", copy your key, and click "Paste &amp; Save Free Gemini Key". One key enables chat, voice, and vision.</p></details>
+        </div>
+      </section>
+
+      <div class="banner">
+        <h2 style="font-size:clamp(1.7rem,3.4vw,2.5rem); margin-bottom:10px;">Meet your new desktop best buddy</h2>
+        <p class="sub" style="margin-bottom:24px;">Download Mooz Desktop v1.0.0 for Windows 10/11 (64-bit) — takes 10 seconds to install.</p>
+        <a class="btn btn-gold" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+          ⬇ Download Mooz-Desktop-Setup-1.0.0.exe
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Mooz Desktop v1.0.0 • Open Source (MIT) • <a href="https://github.com/ermia9246-spec/mooz-and-blue-desktop">GitHub</a> • <a href="https://ermia9246-spec.github.io/mooz-and-blue-desktop/">GitHub Pages Site</a>
+      </div>
+    </footer>
+
+    <script>
+      const eyesGroup = document.getElementById('eyes-group');
+      const liveMooz = document.getElementById('live-mooz');
+      const moodChips = document.getElementById('mood-chips');
+      const MOODS = {
+        normal: '<rect x="78" y="96" width="32" height="36" rx="15" fill="#29b6ff"/><rect x="130" y="96" width="32" height="36" rx="15" fill="#29b6ff"/>',
+        happy: '<path d="M76 122 Q94 94 112 122" stroke="#29b6ff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M128 122 Q146 94 164 122" stroke="#29b6ff" stroke-width="10" stroke-linecap="round" fill="none"/>',
+        star: '<polygon points="94,90 100,106 116,108 104,119 107,134 94,126 81,134 84,119 72,108 88,106" fill="#29b6ff"/><polygon points="146,90 152,106 168,108 156,119 159,134 146,126 133,134 136,119 124,108 140,106" fill="#29b6ff"/>',
+        wink: '<path d="M76 120 Q94 100 112 120" stroke="#29b6ff" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="130" y="96" width="32" height="36" rx="15" fill="#29b6ff"/>',
+        love: '<path d="M94 134 C74 118 72 96 86 94 C91 94 94 100 94 103 C94 100 97 94 102 94 C116 96 114 118 94 134Z" fill="#29b6ff"/><path d="M146 134 C126 118 124 96 138 94 C143 94 146 100 146 103 C146 100 149 94 154 94 C168 96 166 118 146 134Z" fill="#29b6ff"/>',
+        shy: '<rect x="80" y="100" width="28" height="28" rx="13" fill="#29b6ff"/><rect x="132" y="100" width="28" height="28" rx="13" fill="#29b6ff"/><ellipse cx="78" cy="138" rx="12" ry="5" fill="#ff76a8" opacity="0.78"/><ellipse cx="162" cy="138" rx="12" ry="5" fill="#ff76a8" opacity="0.78"/>',
+      };
+      function setMood(m) {
+        eyesGroup.innerHTML = MOODS[m] || MOODS.normal;
+        document.querySelectorAll('#mood-chips .chip').forEach((c) => c.classList.toggle('on', c.dataset.mood === m));
+      }
+      Object.keys(MOODS).forEach((m) => {
+        const b = document.createElement('button');
+        b.className = 'chip';
+        b.dataset.mood = m;
+        b.textContent = m[0].toUpperCase() + m.slice(1);
+        b.addEventListener('click', () => setMood(m));
+        moodChips.appendChild(b);
+      });
+      setMood('normal');
+
+      // Live mouse-tracking eyes + subtle 3D tilt!
+      window.addEventListener('mousemove', (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        eyesGroup.setAttribute('transform', `translate(${(nx * 8).toFixed(1)}, ${(ny * 6).toFixed(1)})`);
+        liveMooz.style.transform = `rotateY(${(nx * 14).toFixed(1)}deg) rotateX(${(-ny * 10).toFixed(1)}deg)`;
+      });
+
+      // Wardrobe switcher
+      document.querySelectorAll('[data-acc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.acc;
+          document.querySelectorAll('[data-acc]').forEach((b) => b.classList.toggle('on', b === btn));
+          ['shades', 'crown', 'beanie', 'party'].forEach((k) => {
+            document.getElementById('acc-' + k).style.display = k === val ? 'block' : 'none';
+          });
+        });
+      });
+
+      // Headphone color switcher
+      document.querySelectorAll('[data-hp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [main, glow] = btn.dataset.hp.split(',');
+          document.getElementById('hp-band').setAttribute('stroke', main);
+          document.getElementById('hp-cup-l').setAttribute('fill', main);
+          document.getElementById('hp-cup-r').setAttribute('fill', main);
+          document.getElementById('hp-acc-l').setAttribute('stroke', glow);
+          document.getElementById('hp-acc-r').setAttribute('stroke', glow);
+          document.getElementById('hp-glow-l').setAttribute('fill', glow);
+          document.getElementById('hp-glow-r').setAttribute('fill', glow);
+        });
+      });
+
+      // Ambient weather canvas
+      const cvs = document.getElementById('fx');
+      const ctx = cvs.getContext('2d');
+      let W = (cvs.width = innerWidth), H = (cvs.height = innerHeight);
+      addEventListener('resize', () => { W = cvs.width = innerWidth; H = cvs.height = innerHeight; });
+      let wx = 'winter', pts = [];
+      const mk = () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: wx === 'summer' ? 10 + Math.random() * 16 : 2.5 + Math.random() * 4.5,
+        vy: wx === 'summer' ? -14 - Math.random() * 14 : 24 + Math.random() * 34,
+        w: Math.random() * 6,
+        c: wx === 'winter' ? 'rgba(220,244,255,.7)' : wx === 'spring' ? 'rgba(255,155,195,.7)' : wx === 'summer' ? 'rgba(255,220,90,.2)' : ['#ff6d00','#ffb300','#e53935'][Math.floor(Math.random()*3)],
+      });
+      const resetWx = () => (pts = Array.from({ length: wx === 'winter' ? 50 : 32 }, mk));
+      resetWx();
+      document.querySelectorAll('[data-wx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wx = btn.dataset.wx;
+          document.querySelectorAll('[data-wx]').forEach((b) => b.classList.toggle('on', b === btn));
+          resetWx();
+        });
+      });
+      (function anim() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pts) {
+          p.w += 0.024; p.x += Math.sin(p.w) * 0.4; p.y += p.vy * 0.016;
+          if (wx === 'summer' && p.y < -25) { p.y = H + 20; p.x = Math.random() * W; }
+          if (wx !== 'summer' && p.y > H + 25) { p.y = -20; p.x = Math.random() * W; }
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(anim);
+      })();
+    </script>
+  </body>
+</html>
