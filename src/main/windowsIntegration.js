@@ -473,18 +473,6 @@ class WindowsIntegration {
         label: 'Actions',
         submenu: [
           {
-            label: '💙 Show Brother Blue',
-            click: () => this.callbacks.onAction?.('brother-show'),
-          },
-          {
-            label: 'Hide Brother Blue',
-            click: () => this.callbacks.onAction?.('brother-hide'),
-          },
-          {
-            label: '😜 Blue Mischief!',
-            click: () => this.callbacks.onAction?.('brother-mischief'),
-          },
-          {
             label: 'Dance',
             click: () => this.callbacks.onAction?.('dance'),
           },
@@ -654,9 +642,6 @@ class WindowsIntegration {
       { label: 'Chat with Mooz', click: () => this.callbacks.onToggleChat?.() },
       { label: 'Open Control Panel', click: () => this.showPanel('general') },
       { type: 'separator' },
-      { label: '💙 Show Brother Blue', click: () => this.callbacks.onAction?.('brother-show') },
-      { label: 'Hide Brother Blue', click: () => this.callbacks.onAction?.('brother-hide') },
-      { label: '😜 Blue Mischief!', click: () => this.callbacks.onAction?.('brother-mischief') },
       { label: 'Dance!', click: () => this.callbacks.onAction?.('dance') },
       { label: 'Sing & Dance', click: () => this.callbacks.onAction?.('sing') },
       { label: 'Spin!', click: () => this.callbacks.onAction?.('spin') },

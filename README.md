@@ -1,15 +1,14 @@
-# Mooz & Blue Desktop 🤖💙
+# Mooz Desktop 🤖💛
 
-**Mooz & Blue Desktop** is an interactive 3D Windows desktop companion app built with **Electron** and **Three.js**. Meet **Mooz** (a cheerful yellow robot with yellow headphones and glowing blue eyes) and his mischievous little blue brother **Blue** — they live right on your Windows desktop, follow your mouse, react to your apps, play mini-games on their face screen, experience all 4 real-world seasons, have snowball fights, and chat with you using voice or text!
+**Mooz Desktop** is an interactive 3D Windows desktop companion app built with **Electron** and **Three.js**. Meet **Mooz** — a cheerful yellow 3D robot with yellow headphones and glowing blue eyes who lives right on your Windows desktop, follows your mouse, reacts to your apps, plays mini-games on his face screen, experiences all 4 real-world seasons, has snowball fights, and chats with you using voice or text!
 
 ---
 
 ## ✨ Features
 
-### Two Distinct 3D Robot Companions
-- **Mooz (Yellow Big Brother):** Expressive 3D head, over-ear yellow headphones with glowing cyan rings, hover charging board, **18 animated emotions**, **20 dance styles**, and articulated walking/jumping/sleeping animations.
-- **Blue (Mischievous Little Brother):** Miniature blue robot with matching blue headphones, independent voice pitch & talking mouth animation, dedicated **blue chat panel**, full outfit & emotion parity with Mooz, and **5 playful kid-like pranks** (`bump`, `spotlight`, `hide`, `spin`, `snow-prank`).
-- Click directly on Mooz or Blue to interact, **double-click** either one to open their own chat panel, or drag Mooz anywhere across multiple monitors.
+### Interactive 3D Robot Companion
+- **Mooz:** Expressive 3D head, over-ear yellow headphones with glowing cyan rings, hover charging board, **18 animated emotions**, **20 dance styles**, and articulated walking/jumping/sleeping animations.
+- Click Mooz to interact, **double-click** to open his chat bubble, pet his head, or drag him anywhere across multiple monitors.
 
 ### 🌍 Full-Desktop Realistic Seasons (Auto-Synced to Real Calendar)
 - **❄️ Winter:** 6-pointed crystal snowflakes, icy corner frost, a snowbank sitting cleanly above the taskbar with **5 grabbable snowballs** you can drag & throw at Mooz! When Mooz throws snow back at your monitor, your screen gets snowy and your mouse turns into a **yellow-and-black snow squeegee wiper** to wipe it clean (`Esc` clears anytime).
@@ -28,16 +27,15 @@
 
 ### 🧠 AI Brain, Voice & Windows Assistant
 - **Easy Free Gemini Setup** (or bring OpenAI, Groq, OpenRouter, Ollama local free AI, or use built-in **Offline Mode** with zero API key required!).
-- **Separate Voices & Speaker Routing:** Mooz (`Puck`) and Blue (`Aoede`, higher playful pitch) speak with distinct voices and independent mouth animation.
-- **Hands-Free Listening:** Say **"Mooz ..."** or **"Blue ..."** with your microphone.
-- **Webcam Vision & Presence:** Ask *"what do you see?"* or take a selfie; privacy-safe local presence checks keep Mooz cheerful (and Blue helps keep him company when you're away!).
+- **Hands-Free Listening:** Say **"Mooz ..."** with your microphone.
+- **Webcam Vision & Presence:** Ask *"what do you see?"* or take a selfie; privacy-safe local presence checks notice when you're at your desk.
 - **Smart Daily Tools:** Open websites/apps (`open youtube`, `open edge`, `open calculator`), search Google/YouTube, control media volume, set timers, check weather, **Pomodoro 25/5 focus timer**, **music beat mode**, and reactions when you open **Minecraft**, **Roblox**, **Spotify/YouTube Music**, or **VS Code**.
 
 ---
 
 ## ⚡ Easy 3-Step Free API Key Setup
 
-Mooz & Blue work **immediately offline** with all animations, games, seasons, snowball fights, and Windows commands — no API key needed!
+Mooz works **immediately offline** with all animations, games, seasons, snowball fights, and Windows commands — no API key needed!
 
 To unlock smart AI chat, voice conversations, and webcam vision for free:
 1. Open **Mooz Control Panel → AI Brain**.
@@ -53,7 +51,6 @@ To unlock smart AI chat, voice conversations, and webcam vision for free:
 | Action | Shortcut / Command |
 |---|---|
 | Toggle Mooz Chat | `Ctrl+Alt+E` or double-click Mooz |
-| Toggle Blue Chat | Click `💬` or double-click Blue |
 | Toggle Microphone | `Ctrl+Alt+M` |
 | Walk / Dance / Jump / Sleep | Arrow keys / `D` / `J` / `S` |
 | Throw Snowball (Winter) | `B`, `❄️` button, or drag from ground snowbank |

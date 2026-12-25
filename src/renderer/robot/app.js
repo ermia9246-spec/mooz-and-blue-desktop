@@ -688,9 +688,9 @@ function applySettings(pub) {
 }
 
 // ---- Hands-free voice conversation (strict separate routing for Mooz vs Blue!) ----
-const BLUE_WAKE_RE = /(?:^|[\s,.!?])(blue)(?=$|[\s,.!?])/i;
+const BLUE_WAKE_RE = /^$/;
 const MOOZ_WAKE_RE = /(?:^|[\s,.!?])(mooz|moz|muz|mouz|muze|muse|moose)(?=$|[\s,.!?])/i;
-const WAKE_RE = /(?:^|[\s,.!?])(mooz|moz|muz|mouz|muze|muse|moose|blue|hey)(?=$|[\s,.!?])/i;
+const WAKE_RE = /(?:^|[\s,.!?])(mooz|moz|muz|mouz|muze|muse|moose|hey)(?=$|[\s,.!?])/i;
 let handsFreeOn = false;
 let conversationUntil = 0;
 let activeConversationSpeaker = 'mooz';
@@ -1162,7 +1162,7 @@ setTimeout(() => {
   animation.triggerWave();
   emotion.setEmotion('happy', 4500);
   voice.playRobotChirp('happy');
-  showBubble(`${greet} Say hi to me or Blue anytime!`, 7000);
+  showBubble(`${greet} Say hi anytime!`, 7000);
 }, 2500);
 
 // Privacy-safe local webcam presence watcher: checks every 15s whether Ermia is in front of the PC.
@@ -1245,21 +1245,7 @@ function runBlueMischief() {
   }
 }
 
-const mischiefTimer = setInterval(() => {
-  if (
-    isPaused ||
-    !robot.brotherVisible ||
-    chatOpen ||
-    voice.isRecording ||
-    animation.state !== 'idle' ||
-    robot.displayMode !== 'eyes'
-  ) {
-    return;
-  }
-  if (Math.random() < 0.45) {
-    runBlueMischief();
-  }
-}, 42000);
+const mischiefTimer = null;
 
 // Cleanup on unload to prevent leaks
 window.addEventListener('beforeunload', () => {

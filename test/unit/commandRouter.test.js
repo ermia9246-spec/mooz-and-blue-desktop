@@ -51,8 +51,5 @@ test('seasons, snowballs, wardrobe, emotions, and brother Blue', () => {
   assert.equal(parseCommand('wink').emotion, 'wink');
   assert.equal(parseCommand('laughing').emotion, 'laughing');
   assert.equal(parseCommand('excited').emotion, 'excited');
-  assert.equal(parseCommand('show blue').action, 'brother-show');
-  assert.equal(parseCommand('hide blue').action, 'brother-hide');
-  assert.equal(parseCommand('blue mischief').action, 'brother-mischief');
   assert.equal(parseCommand('why is the sky blue today'), null);
 });

@@ -289,17 +289,6 @@ function parseCommand(rawText) {
     }
   }
 
-  // Little Blue Brother: Blue
-  if (/(blue mischief|mischief|prank)/.test(text)) {
-    return { kind: 'pet', action: 'brother-mischief', emotion: 'happy', reply: 'Hehe! Blue is up to mischief! 😜' };
-  }
-  if (/(hide brother|hide blue|send blue away)/.test(text)) {
-    return { kind: 'pet', action: 'brother-hide', emotion: 'curious', reply: 'Blue went to take a nap!' };
-  }
-  if (/^(blue|brother)$/.test(text) || /(bring brother|show blue|bring blue|where is blue)/.test(text)) {
-    return { kind: 'pet', action: 'brother-show', emotion: 'happy', reply: "Hey! I'm Blue, Mooz's mischievous little brother! 💙😜" };
-  }
-
   // Pet Tricks
   if (/(\bspin\b|do a flip)/.test(text)) {
     return { kind: 'pet', action: 'spin', reply: 'Wheee! Spin!', emotion: 'happy' };
