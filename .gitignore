@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+settings.json
+memory.json
+energy.json
+scratch_*.png
+.DS_Store
+Thumbs.db

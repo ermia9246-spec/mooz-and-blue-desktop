@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooz Desktop — Free 3D AI Desktop Robot for Windows</title>
+    <meta
+      name="description"
+      content="Meet Mooz: a free, open-source 3D AI robot buddy for Windows 10/11. 18 animated emotions, 20 dances, 4 real-world desktop seasons, snowball fights with a squeegee wiper, face-screen mini-games, and 1-click free Gemini AI setup."
+    />
+    <meta name="keywords" content="Mooz Desktop, 3D desktop pet, Windows robot companion, AI desktop assistant, Electron, Three.js, Gemini AI, virtual pet Windows" />
+    <meta property="og:title" content="Mooz Desktop — Your Free 3D AI Desktop Buddy" />
+    <meta
+      property="og:description"
+      content="A cheerful yellow 3D robot that lives on your Windows desktop with 4 real-world seasons, snowball fights, mini-games, 18 emotions, 20 dances, and free Gemini AI voice chat."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ermia9246-spec.github.io/mooz-and-blue-desktop/" />
+    <meta property="og:image" content="https://ermia9246-spec.github.io/mooz-and-blue-desktop/assets/icon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mooz Desktop — Free 3D AI Desktop Robot" />
+    <meta name="twitter:description" content="4 real-world seasons, snowball fights, mini-games, 18 emotions, 20 dances, free Gemini AI." />
+    <meta name="twitter:image" content="https://ermia9246-spec.github.io/mooz-and-blue-desktop/assets/icon.png" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <style>
+      :root {
+        --bg: #080b14;
+        --bg-soft: #101626;
+        --card: rgba(18, 25, 42, 0.76);
+        --border: rgba(255, 255, 255, 0.11);
+        --yellow: #ffc400;
+        --amber: #ff9f00;
+        --cyan: #29c5ff;
+        --text: #f3f7ff;
+        --muted: #a6b4cf;
+        --radius: 22px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(255, 196, 0, 0.15), transparent 36%),
+          radial-gradient(circle at 82% 18%, rgba(41, 197, 255, 0.16), transparent 38%),
+          radial-gradient(circle at 50% 85%, rgba(255, 118, 168, 0.08), transparent 40%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      #ambient-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(8, 11, 20, 0.72);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.12rem;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .nav-links { display: flex; align-items: center; gap: 22px; }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.94rem;
+        font-weight: 500;
+        transition: color 0.18s;
+      }
+      .nav-links a:hover { color: #fff; }
+      .nav-cta {
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--yellow), var(--amber));
+        color: #161105 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 6px 22px rgba(255, 196, 0, 0.32);
+      }
+
+      /* HERO */
+      .hero {
+        padding: 78px 0 58px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(41, 197, 255, 0.4);
+        background: rgba(41, 197, 255, 0.1);
+        color: #9ce6ff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+      .hero-icon-wrap {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .hero-icon {
+        width: 148px;
+        height: 148px;
+        filter: drop-shadow(0 18px 40px rgba(255, 196, 0, 0.34));
+        animation: floatY 3.6s ease-in-out infinite;
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      h1 {
+        font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        margin-bottom: 18px;
+      }
+      .grad {
+        background: linear-gradient(120deg, #ffe066 0%, #ffc400 40%, #29c5ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p.lead {
+        max-width: 680px;
+        margin: 0 auto 30px;
+        color: var(--muted);
+        font-size: 1.15rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 15px 28px;
+        border-radius: 999px;
+        font-size: 1.02rem;
+        font-weight: 750;
+        text-decoration: none;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        cursor: pointer;
+        border: none;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary {
+        background: linear-gradient(135deg, #ffd43b, #ff9f00);
+        color: #161105;
+        box-shadow: 0 12px 32px rgba(255, 196, 0, 0.35);
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid var(--border);
+      }
+      .trust-line {
+        color: #8fa0be;
+        font-size: 0.88rem;
+      }
+
+      /* Season Switcher */
+      .season-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 26px;
+        padding: 8px;
+        border-radius: 999px;
+        background: rgba(16, 22, 38, 0.78);
+        border: 1px solid var(--border);
+      }
+      .s-btn {
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.16s;
+      }
+      .s-btn.active {
+        background: rgba(41, 197, 255, 0.2);
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(41, 197, 255, 0.55);
+      }
+
+      section { padding: 64px 0; }
+      .sec-title {
+        text-align: center;
+        font-size: clamp(1.8rem, 3.5vw, 2.55rem);
+        font-weight: 850;
+        margin-bottom: 10px;
+      }
+      .sec-sub {
+        text-align: center;
+        color: var(--muted);
+        max-width: 620px;
+        margin: 0 auto 38px;
+      }
+
+      /* Stats strip */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 16px;
+        margin: 10px 0 26px;
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        text-align: center;
+      }
+      .stat .num {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--yellow);
+      }
+      .stat .lbl { color: var(--muted); font-size: 0.9rem; }
+
+      /* Interactive Emotion Preview */
+      .emo-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .mooz-screen {
+        width: 100%;
+        aspect-ratio: 5 / 4;
+        border-radius: 30px;
+        background: linear-gradient(145deg, #ffc400, #d99500);
+        padding: 16px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 36px rgba(41, 197, 255, 0.18);
+      }
+      .mooz-screen-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        background: radial-gradient(circle at 50% 35%, #151b2b, #070a12);
+        border: 5px solid #6b4818;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .emo-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .emo-chip {
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: #eaf2ff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.14s;
+      }
+      .emo-chip.active, .emo-chip:hover {
+        background: rgba(41, 197, 255, 0.22);
+        border-color: rgba(41, 197, 255, 0.65);
+        transform: translateY(-1px);
+      }
+
+      /* Bento Features */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px;
+        backdrop-filter: blur(10px);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 196, 0, 0.45);
+      }
+      .card .icon { font-size: 2rem; margin-bottom: 12px; }
+      .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+      .card p { color: var(--muted); font-size: 0.96rem; }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+      }
+      .shot {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        transition: transform 0.18s;
+      }
+      .shot:hover { transform: scale(1.02); }
+      .shot img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+      .shot figcaption { padding: 12px 16px; font-weight: 600; font-size: 0.95rem; }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .step {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .step-num {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--yellow), var(--amber));
+        color: #161105;
+        font-weight: 900;
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+      }
+
+      /* Bottom CTA */
+      .final-cta {
+        text-align: center;
+        background: linear-gradient(135deg, rgba(255, 196, 0, 0.14), rgba(41, 197, 255, 0.14));
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 28px;
+        padding: 52px 24px;
+        margin: 30px 0 60px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0 42px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      footer a { color: #9ce6ff; text-decoration: none; }
+
+      @media (max-width: 760px) {
+        .emo-card { grid-template-columns: 1fr; text-align: center; }
+        .mooz-screen { max-width: 260px; margin: 0 auto; }
+        .emo-chips { justify-content: center; }
+        .nav-links a:not(.nav-cta) { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <nav>
+      <div class="wrap nav-inner">
+        <a class="brand" href="#">
+          <img src="assets/icon.png" alt="Mooz icon" />
+          <span>Mooz Desktop</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#setup">Quick Setup</a>
+          <a class="nav-cta" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+            Download v1.0.0
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <header class="hero">
+        <div class="badge">✨ Free &amp; Open-Source • Windows 10 / 11 (64-bit)</div>
+        <div class="hero-icon-wrap">
+          <img class="hero-icon" src="assets/icon.png" alt="Mooz 3D Desktop Robot Icon" />
+        </div>
+        <h1>Meet <span class="grad">Mooz</span> — Your 3D AI Desktop Buddy</h1>
+        <p class="lead">
+          A cheerful yellow 3D robot with glowing blue eyes and yellow headphones that lives on your Windows desktop,
+          syncs to real-world seasons, plays mini-games on his face screen, throws snowballs, dances 20 styles, and chats with voice or text!
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+            ⬇ Download for Windows (Free)
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop" target="_blank" rel="noopener">
+            ⭐ Star on GitHub
+          </a>
+        </div>
+        <div class="trust-line">Works 100% offline • Zero ads • Keys encrypted locally with Windows DPAPI • MIT License</div>
+
+        <div class="season-bar" aria-label="Preview live website weather">
+          <button class="s-btn active" data-season="winter">❄️ Winter</button>
+          <button class="s-btn" data-season="spring">🌸 Spring</button>
+          <button class="s-btn" data-season="summer">☀️ Summer</button>
+          <button class="s-btn" data-season="autumn">🍂 Autumn</button>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><div class="num">18</div><div class="lbl">Animated Emotions</div></div>
+        <div class="stat"><div class="num">20</div><div class="lbl">Unique Dance Styles</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">Real-World Seasons</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">Face-Screen Mini-Games</div></div>
+      </div>
+
+      <section>
+        <div class="emo-card">
+          <div class="mooz-screen">
+            <div class="mooz-screen-inner">
+              <svg id="mooz-face" viewBox="0 0 220 140" width="210" height="134" aria-label="Interactive Mooz eyes preview"></svg>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:1.75rem; margin-bottom:8px;">Try Mooz's Live Expressions</h2>
+            <p style="color:var(--muted);">Click any mood below to see how Mooz reacts right on his glowing OLED face screen:</p>
+            <div class="emo-chips" id="emo-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2 class="sec-title">Packed with Personality</h2>
+        <p class="sec-sub">Everything works right out of the box in offline mode — add a free Gemini API key in 30 seconds to unlock voice, chat &amp; webcam vision.</p>
+        <div class="bento">
+          <article class="card">
+            <div class="icon">❄️</div>
+            <h3>Snowball Fight &amp; Wiper</h3>
+            <p>In Winter, grab snowballs from the snowbank above your taskbar and toss them at Mooz. When he retaliates, your monitor gets snowy — wipe it clean with a yellow snow squeegee!</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎮</div>
+            <h3>5 Face-Screen Mini-Games</h3>
+            <p>Play Tic-Tac-Toe, Snake, Pong, Simon Says memory lights, and visual Rock-Paper-Scissors right on Mooz's screen.</p>
+          </article>
+          <article class="card">
+            <div class="icon">👕</div>
+            <h3>Wardrobe &amp; Outfits</h3>
+            <p>Dress Mooz in sunglasses, a spring flower crown, a cozy winter beanie, or a party hat — plus 6 headphone colors.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎙️</div>
+            <h3>Voice &amp; Webcam Vision</h3>
+            <p>Say "Hey Mooz" hands-free, take selfies displayed on his face, or ask "what do you see?" with privacy-first local webcam checks.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>1-Click Free Gemini Setup</h3>
+            <p>No complicated config files. Open Settings → AI Brain, click Get Free API Key, copy it, and click Paste &amp; Save!</p>
+          </article>
+          <article class="card">
+            <div class="icon">⏱️</div>
+            <h3>Daily Productivity Buddy</h3>
+            <p>Built-in Pomodoro 25/5 focus timer, music beat-sync mode, reminders, weather, and automatic reactions to Minecraft, Roblox, and VS Code.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup">
+        <h2 class="sec-title">Get Started in 30 Seconds</h2>
+        <p class="sec-sub">Zero coding required. Install once and Mooz lives right in your Windows system tray.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Download &amp; Install</h3>
+            <p style="color:var(--muted);">Run <b>Mooz-Desktop-Setup-1.0.0.exe</b> on Windows 10 or 11 (64-bit).</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Play Immediately</h3>
+            <p style="color:var(--muted);">Enjoy all 20 dances, 18 emotions, 4 seasons, snowball fights &amp; mini-games offline!</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Optional Free AI</h3>
+            <p style="color:var(--muted);">Open <b>Settings → AI Brain</b> and click <b>Paste &amp; Save Free Gemini Key</b> for voice &amp; chat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem); margin-bottom:10px;">Ready to bring Mooz to your desktop?</h2>
+        <p style="color:var(--muted); max-width:560px; margin:0 auto 24px;">
+          Free forever, open-source under MIT License, and actively improved. Give it a star on GitHub if you love it!
+        </p>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+            ⬇ Download Mooz v1.0.0
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop" target="_blank" rel="noopener">
+            View Source on GitHub
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Built with Electron &amp; Three.js • <a href="https://github.com/ermia9246-spec/mooz-and-blue-desktop">GitHub Repository</a> • <a href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases">All Releases</a> • MIT License
+      </div>
+    </footer>
+
+    <script>
+      // Interactive Mooz Face Preview
+      const faceSvg = document.getElementById('mooz-face');
+      const chipsWrap = document.getElementById('emo-chips');
+      const FACES = {
+        happy: '<path d="M40 78 Q68 42 96 78" stroke="#29b6ff" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M124 78 Q152 42 180 78" stroke="#29b6ff" stroke-width="14" stroke-linecap="round" fill="none"/>',
+        excited: '<polygon points="68,36 77,58 100,60 82,76 87,98 68,86 49,98 54,76 36,60 59,58" fill="#29b6ff"/><polygon points="152,36 161,58 184,60 166,76 171,98 152,86 133,98 138,76 120,60 143,58" fill="#29b6ff"/>',
+        wink: '<path d="M40 76 Q68 48 96 76" stroke="#29b6ff" stroke-width="13" stroke-linecap="round" fill="none"/><rect x="128" y="42" width="48" height="56" rx="24" fill="#29b6ff"/>',
+        cool: '<rect x="34" y="56" width="66" height="26" rx="10" fill="#29b6ff"/><rect x="120" y="56" width="66" height="26" rx="10" fill="#29b6ff"/>',
+        love: '<path d="M68 98 C40 76 34 46 56 44 C64 44 68 52 68 56 C68 52 72 44 80 44 C102 46 96 76 68 98Z" fill="#29b6ff"/><path d="M152 98 C124 76 118 46 140 44 C148 44 152 52 152 56 C152 52 156 44 164 44 C186 46 180 76 152 98Z" fill="#29b6ff"/>',
+        shy: '<rect x="46" y="46" width="44" height="44" rx="20" fill="#29b6ff"/><rect x="130" y="46" width="44" height="44" rx="20" fill="#29b6ff"/><ellipse cx="52" cy="100" rx="18" ry="8" fill="#ff76a8" opacity="0.75"/><ellipse cx="168" cy="100" rx="18" ry="8" fill="#ff76a8" opacity="0.75"/>',
+        laughing: '<path d="M42 82 L68 50 L94 82" stroke="#29b6ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M126 82 L152 50 L178 82" stroke="#29b6ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+        thinking: '<rect x="52" y="46" width="40" height="40" rx="18" fill="#29b6ff"/><rect x="136" y="46" width="40" height="40" rx="18" fill="#29b6ff"/><circle cx="176" cy="36" r="5" fill="#29b6ff"/><circle cx="190" cy="24" r="7" fill="#29b6ff"/>',
+        surprised: '<rect x="42" y="34" width="52" height="72" rx="26" fill="#29b6ff"/><rect x="126" y="34" width="52" height="72" rx="26" fill="#29b6ff"/>',
+      };
+      function setFace(name) {
+        faceSvg.innerHTML = `<g style="filter: drop-shadow(0 0 10px rgba(41,182,255,0.85))">${FACES[name]}</g>`;
+        document.querySelectorAll('.emo-chip').forEach((b) => b.classList.toggle('active', b.dataset.emo === name));
+      }
+      Object.keys(FACES).forEach((name) => {
+        const b = document.createElement('button');
+        b.className = 'emo-chip';
+        b.dataset.emo = name;
+        b.textContent = name[0].toUpperCase() + name.slice(1);
+        b.addEventListener('click', () => setFace(name));
+        chipsWrap.appendChild(b);
+      });
+      setFace('happy');
+
+      // Live Interactive Seasonal Canvas Background
+      const cvs = document.getElementById('ambient-canvas');
+      const ctx = cvs.getContext('2d');
+      let W = (cvs.width = window.innerWidth);
+      let H = (cvs.height = window.innerHeight);
+      window.addEventListener('resize', () => {
+        W = cvs.width = window.innerWidth;
+        H = cvs.height = window.innerHeight;
+      });
+      let season = 'winter';
+      let parts = [];
+      function makePart() {
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: season === 'summer' ? 8 + Math.random() * 14 : 3 + Math.random() * 5,
+          vy: season === 'summer' ? -12 - Math.random() * 14 : 22 + Math.random() * 36,
+          vx: -10 + Math.random() * 20,
+          w: Math.random() * Math.PI * 2,
+          c:
+            season === 'winter'
+              ? 'rgba(220,244,255,0.72)'
+              : season === 'spring'
+                ? 'rgba(255,155,195,0.72)'
+                : season === 'summer'
+                  ? 'rgba(255,220,90,0.22)'
+                  : ['#ff6d00', '#ffb300', '#e53935'][Math.floor(Math.random() * 3)],
+        };
+      }
+      function resetParts() {
+        parts = Array.from({ length: season === 'winter' ? 54 : 34 }, makePart);
+      }
+      resetParts();
+      document.querySelectorAll('.s-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          season = btn.dataset.season;
+          document.querySelectorAll('.s-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          resetParts();
+        });
+      });
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of parts) {
+          p.w += 0.025;
+          p.x += p.vx * 0.016 + Math.sin(p.w) * 0.35;
+          p.y += p.vy * 0.016;
+          if (season === 'summer' && p.y < -30) { p.y = H + 20; p.x = Math.random() * W; }
+          if (season !== 'summer' && p.y > H + 30) { p.y = -20; p.x = Math.random() * W; }
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    </script>
+  </body>
+</html>

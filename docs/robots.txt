@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ermia9246-spec.github.io/mooz-and-blue-desktop/sitemap.xml

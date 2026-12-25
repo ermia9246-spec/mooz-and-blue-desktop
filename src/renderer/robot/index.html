@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooz Desktop</title>
+    <link rel="stylesheet" href="robot.css" />
+  </head>
+  <body>
+    <div id="chat-container">
+      <div id="chat-bubble" role="status" aria-live="polite"></div>
+      <div id="chat-input-bar">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Talk to Mooz... (Enter)"
+          maxlength="500"
+          autocomplete="off"
+        />
+        <button id="mic-btn" class="mini-btn" title="Voice input (Gemini, Groq, or OpenAI key)" aria-label="Voice input">
+          &#127908;
+        </button>
+        <button id="cam-btn" class="mini-btn" title="Let Mooz see you (webcam snapshot)" aria-label="Webcam">&#128247;</button>
+        <button id="send-btn" class="mini-btn" title="Send" aria-label="Send message">&#10148;</button>
+        <button id="close-chat-btn" class="mini-btn" title="Close (Esc)" aria-label="Close chat">&#10005;</button>
+      </div>
+    </div>
+
+    <div id="sleep-zzz" aria-hidden="true">Zzz</div>
+    <div id="status-pill" aria-hidden="true">🔋100% ❤️100%</div>
+    <button id="wardrobe-btn" type="button" title="Mooz Wardrobe" aria-label="Wardrobe">&#128085;</button>
+    <div id="wardrobe-popover" role="dialog" aria-label="Wardrobe">
+      <div class="w-title">Wardrobe</div>
+      <div class="w-row">
+        <button data-acc="none">None</button>
+        <button data-acc="sunglasses">🕶️ Shades</button>
+        <button data-acc="flowerCrown">🌸 Crown</button>
+        <button data-acc="winterBeanie">🧶 Beanie</button>
+        <button data-acc="partyHat">🎉 Party</button>
+      </div>
+      <div class="w-row">
+        <button data-hp="yellow" class="dot-btn" style="background:#ffc400" title="Yellow"></button>
+        <button data-hp="purple" class="dot-btn" style="background:#5646a8" title="Purple"></button>
+        <button data-hp="cyan" class="dot-btn" style="background:#00b8d4" title="Cyan"></button>
+        <button data-hp="red" class="dot-btn" style="background:#e53935" title="Red"></button>
+        <button data-hp="green" class="dot-btn" style="background:#43a047" title="Green"></button>
+        <button data-hp="pink" class="dot-btn" style="background:#ec407a" title="Pink"></button>
+      </div>
+    </div>
+    <button id="snowball-btn" type="button" title="Throw Snowball (B)" aria-label="Throw snowball">&#10052;&#65039;</button>
+    <canvas id="robot-canvas"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
