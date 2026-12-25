@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: ermia9246-spec.MoozDesktop
+PackageVersion: 1.0.0
+InstallerType: nullsoft
+Scope: user
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe
+    InstallerSha256: DC5BCB3666BDE726F735DE21CC80E27341CE30F4D7AB1F122607E3908B5FB3E4
+ManifestType: installer
+ManifestVersion: 1.6.0

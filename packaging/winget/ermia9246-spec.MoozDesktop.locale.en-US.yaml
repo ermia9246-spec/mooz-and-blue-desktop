@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: ermia9246-spec.MoozDesktop
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: ermia9246-spec
+PublisherUrl: https://github.com/ermia9246-spec/mooz-and-blue-desktop
+PackageName: Mooz Desktop
+PackageUrl: https://ermia9246-spec.github.io/mooz-and-blue-desktop/
+License: MIT
+LicenseUrl: https://github.com/ermia9246-spec/mooz-and-blue-desktop/blob/main/LICENSE
+ShortDescription: Interactive 3D AI desktop robot for Windows with 4 real-world seasons, snowball fights, mini-games, 18 emotions, and 20 dances.
+Tags:
+  - desktop-pet
+  - virtual-pet
+  - robot
+  - ai
+  - gemini
+  - electron
+  - threejs
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
