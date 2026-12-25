@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooz Arcade — Play Mini-Games &amp; Snowball Fight Online</title>
+    <meta name="description" content="Try Mooz's mini-games right in your browser! Throw snowballs at Mooz or play Tic-Tac-Toe, then download the free 3D desktop robot for Windows 10/11." />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: radial-gradient(circle at 50% 0%, #1d2b53, #090e1f 70%);
+        color: #f4f8ff;
+        min-height: 100vh;
+        padding: 28px 18px 60px;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; text-align: center; }
+      .top-link {
+        display: inline-block;
+        color: #7ee8ff;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 18px;
+        font-size: 0.95rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 4.8vw, 3.3rem);
+        font-weight: 900;
+        background: linear-gradient(120deg, #ffe066, #29c5ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 10px;
+      }
+      p.sub { color: #b5c4e2; max-width: 620px; margin: 0 auto 30px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 22px;
+        margin-bottom: 34px;
+      }
+      .panel {
+        background: rgba(16, 24, 48, 0.88);
+        border: 1px solid rgba(110, 200, 255, 0.28);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      }
+      .panel h2 { font-size: 1.35rem; margin-bottom: 8px; }
+      .panel .desc { color: #a7b8da; font-size: 0.92rem; margin-bottom: 16px; }
+      .snow-stage {
+        position: relative;
+        height: 240px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #102446, #1c3c6e 76%, #e6f4ff 76%, #c8e6ff);
+        overflow: hidden;
+        cursor: crosshair;
+        user-select: none;
+      }
+      #target-mooz {
+        position: absolute;
+        bottom: 42px;
+        left: 50%;
+        width: 84px;
+        height: 84px;
+        transform: translateX(-50%);
+        transition: left 0.35s ease, transform 0.14s ease;
+        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+      }
+      .splat {
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffffff 40%, #9ad6ff);
+        pointer-events: none;
+        animation: pop 0.55s ease-out forwards;
+      }
+      @keyframes pop {
+        0% { transform: scale(0.4); opacity: 1; }
+        100% { transform: scale(2.1); opacity: 0; }
+      }
+      .score-line { margin-top: 12px; font-weight: 700; color: #ffe066; }
+
+      .ttt-board {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        max-width: 240px;
+        margin: 0 auto 12px;
+      }
+      .cell {
+        height: 72px;
+        border-radius: 14px;
+        border: 1px solid rgba(41, 197, 255, 0.4);
+        background: #0a1226;
+        color: #29c5ff;
+        font-size: 2rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .cell.o { color: #ffd43b; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ffd43b, #ff9f00);
+        color: #161105;
+        font-weight: 800;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 0.98rem;
+      }
+      .btn-sm { padding: 8px 16px; font-size: 0.88rem; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="top-link" href="https://ermia9246-spec.github.io/mooz-and-blue-desktop/">← Back to Mooz Official Site</a>
+      <h1>🎮 Mooz Arcade Playground</h1>
+      <p class="sub">Test-drive Mooz's games right here in your browser — then download the full 3D Windows robot companion for free!</p>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>❄️ Snowball Target Toss</h2>
+          <p class="desc">Click on Mooz as he dodges across the winter snowbank!</p>
+          <div class="snow-stage" id="snow-stage">
+            <div id="target-mooz">
+              <svg viewBox="0 0 100 100" width="84" height="84">
+                <path d="M18 46 Q18 12 50 12 Q82 12 82 46" stroke="#ffc400" stroke-width="8" fill="none"/>
+                <rect x="20" y="26" width="60" height="50" rx="16" fill="#ffb300"/>
+                <rect x="28" y="34" width="44" height="34" rx="11" fill="#0d1322" stroke="#7a5420" stroke-width="3"/>
+                <rect x="35" y="45" width="12" height="12" rx="5" fill="#29b6ff"/>
+                <rect x="53" y="45" width="12" height="12" rx="5" fill="#29b6ff"/>
+                <rect x="32" y="76" width="13" height="14" rx="4" fill="#4a3a1a"/>
+                <rect x="55" y="76" width="13" height="14" rx="4" fill="#4a3a1a"/>
+              </svg>
+            </div>
+          </div>
+          <div class="score-line" id="snow-score">Hits: 0</div>
+        </div>
+
+        <div class="panel">
+          <h2>❌⭕ Tic-Tac-Toe vs Mooz</h2>
+          <p class="desc">You play <b>X</b> (cyan), Mooz plays <b>O</b> (yellow)!</p>
+          <div class="ttt-board" id="ttt-board"></div>
+          <div class="score-line" id="ttt-status">Your turn!</div>
+          <button class="btn btn-sm" id="ttt-reset" type="button">New Game</button>
+        </div>
+      </div>
+
+      <a class="btn" href="https://github.com/ermia9246-spec/mooz-and-blue-desktop/releases/download/v1.0.0/Mooz-Desktop-Setup-1.0.0.exe">
+        ⬇ Download Full 3D Mooz Desktop (Windows)
+      </a>
+    </div>
+
+    <script>
+      // Snowball target mini-game
+      const stage = document.getElementById('snow-stage');
+      const target = document.getElementById('target-mooz');
+      const snowScoreEl = document.getElementById('snow-score');
+      let hits = 0;
+      setInterval(() => {
+        const pct = 15 + Math.random() * 70;
+        target.style.left = pct + '%';
+      }, 1150);
+      target.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hits++;
+        snowScoreEl.textContent = `Hits: ${hits} ❄️`;
+        target.style.transform = 'translateX(-50%) scale(0.86)';
+        setTimeout(() => (target.style.transform = 'translateX(-50%) scale(1)'), 140);
+        const r = stage.getBoundingClientRect();
+        const s = document.createElement('div');
+        s.className = 'splat';
+        s.style.left = e.clientX - r.left - 13 + 'px';
+        s.style.top = e.clientY - r.top - 13 + 'px';
+        stage.appendChild(s);
+        setTimeout(() => s.remove(), 550);
+      });
+
+      // Tic-Tac-Toe vs Mooz
+      const boardEl = document.getElementById('ttt-board');
+      const statusEl = document.getElementById('ttt-status');
+      const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let board = Array(9).fill('');
+      let over = false;
+      const winOf = (b) => {
+        for (const [a,c,d] of WINS) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+        return null;
+      };
+      function renderBoard() {
+        boardEl.innerHTML = '';
+        board.forEach((v, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'cell' + (v === 'O' ? ' o' : '');
+          btn.textContent = v;
+          btn.addEventListener('click', () => play(i));
+          boardEl.appendChild(btn);
+        });
+      }
+      function play(i) {
+        if (over || board[i]) return;
+        board[i] = 'X';
+        let w = winOf(board);
+        if (w) { over = true; statusEl.textContent = 'You win! 🎉'; renderBoard(); return; }
+        if (board.every(Boolean)) { over = true; statusEl.textContent = "It's a draw!"; renderBoard(); return; }
+        const empty = board.map((v, idx) => (v ? -1 : idx)).filter((x) => x >= 0);
+        const pick = empty[Math.floor(Math.random() * empty.length)];
+        board[pick] = 'O';
+        w = winOf(board);
+        if (w) { over = true; statusEl.textContent = 'Mooz wins! 😎'; }
+        else if (board.every(Boolean)) { over = true; statusEl.textContent = "It's a draw!"; }
+        else statusEl.textContent = 'Your turn!';
+        renderBoard();
+      }
+      document.getElementById('ttt-reset').addEventListener('click', () => {
+        board = Array(9).fill(''); over = false; statusEl.textContent = 'Your turn!'; renderBoard();
+      });
+      renderBoard();
+    </script>
+  </body>
+</html>
